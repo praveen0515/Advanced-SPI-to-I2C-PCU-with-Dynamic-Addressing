@@ -62,7 +62,7 @@ The two domains are bridged by a synchronous FIFO (producer: SPI side, consumer:
 
 On a read request, the FSM transmits the address in read mode, releases SDA, samples the incoming byte from the slave, latches it into an internal `tx_data` register, and drives it out over MISO once the SPI master issues a subsequent dummy clock sequence.
 
-![I2C FSM](Images/I2C%Master%Flow%Chart.png)
+![I2C FSM](Images/I2C_Master_Flow_Chart.png)
 
 ## Module Descriptions
 
@@ -81,10 +81,10 @@ Simulated in Icarus Verilog, waveforms analyzed in EPWave. Three scenarios were 
 3. **Bidirectional read**: a simulated read returning `0xB5` from a dummy sensor was correctly latched and shifted back to the SPI master over MISO, with the line waking from high-impedance exactly on the master's dummy clock.
 
 **FIFO burst waveform**
-![FIFO Burst](Images/SPI%to%I2C%Fifo%Buffer.png)
+![FIFO Burst](Images/SPI_to_I2C_Fifo_Buffer.png)
 
 **MISO read-back waveform**
-![MISO Readback](Images/Bidirectional%SPI%to%I2C.png)
+![MISO Readback](Images/Bidirectional_SPI_to_I2C.png)
 
 See `SPI_to_I2C_Implementation_Report.pdf` for the full waveform captures and analysis.
 
