@@ -44,6 +44,8 @@ The PCU is split across two clock domains:
 
 The two domains are bridged by a synchronous FIFO (producer: SPI side, consumer: I2C side), with a second elastic buffer on the return path staging retrieved read data before it's shifted back out over MISO.
 
+![Architecture Diagram](Images/Top_Level_Design.png)
+
 ### Data Packet Format
 
 | Byte | Bits | Meaning |
@@ -52,11 +54,15 @@ The two domains are bridged by a synchronous FIFO (producer: SPI side, consumer:
 | Byte 1 (Control & Address) | [0] | R/W bit — 0 = Write, 1 = Read |
 | Byte 2 (Payload) | [7:0] | Data to write, or `0x00` padding on a read |
 
+![Data Frame](Images/I2c_Data_Frame.png)
+
 ### I2C Master FSM
 
 `IDLE → START → SEND ADDRESS & R/W → wait ACK → SEND/RECEIVE DATA → wait ACK → STOP`
 
 On a read request, the FSM transmits the address in read mode, releases SDA, samples the incoming byte from the slave, latches it into an internal `tx_data` register, and drives it out over MISO once the SPI master issues a subsequent dummy clock sequence.
+
+![I2C FSM](Images/I2c%Master%Flow%Chart.png)
 
 ## Module Descriptions
 
